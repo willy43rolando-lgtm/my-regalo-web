@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Amor</title>
+
+<style>
+/* ---------------------------- ESTILOS GENERALES ---------------------------- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: url('images/fondo-salchichas.jpg'); /* ← TU FONDO PERSONAL */
+    background-size: cover;
+    background-position: center;
+    color: rgb(220, 213, 238);
+    transition: background 0.5s ease, color 0.5s ease;
+    text-align: center;
+}
+
+body.night {
+    background: #15051f;
+    color: #ffc5ec;
+}
+
+/* ---------------------------- PORTADA ---------------------------- */
+#portada {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.55);
+}
+#portada h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 20px black;
+}
+#portada button {
+    padding: 15px 40px;
+    border: none;
+    background: #ff4081;
+    color: white;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform .3s;
+}
+#portada button:hover {
+    transform: scale(1.1);
+}
+
+/* ---------------------------- SLIDESHOW ---------------------------- */
+#slideshow-container {
+    display: none;
+    width: 100%;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.slide {
+    display: none;
+    position: relative;
+}
+
+.slide img {
+    width: 80%; /* fotos más pequeñas */
+    margin: auto;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0 0 25px black;
+}
+
+.caption {
+    margin-top: 10px;
+    font-size: 17px;
+    background: rgba(0,0,0,0.45);
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+}
+
+/* ---------------------------- BOTÓN TE AMO ---------------------------- */
+.heart-btn {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #ff2f61;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 18px;
+    animation: pulse 1.3s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* ---------------------------- CARTA DIGITAL ---------------------------- */
+#carta-container {
+    margin-top: 40px;
+    display: none;
+}
+
+.sobre {
+    width: 230px;
+    height: 150px;
+    background: #bd6273;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    margin: auto;
+    box-shadow: 0 0 20px black;
+    transition: transform 0.3s ease;
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 230px;
+    height: 75px;
+    background: #ffb3c1;
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+    border-radius: 12px 12px 0 0;
+}
+
+.sobre:hover {
+    transform: scale(1.1);
+}
+
+.carta {
+    display: none;
+    margin-top: 20px;
+    background: hsla(120, 100%, 100%, 0.986);
+    color: black;
+    padding: 25px;
+    width: 90%;
+    max-width: 500px;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 15px black;
+    animation: abrirCartaAnim 0.5s ease-out;
+}
+
+@keyframes abrirCartaAnim {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------------------------- MENSAJE OCULTO ---------------------------- */
+#secreto {
+    display: none;
+    margin-top: 30px;
+    font-size: 20px;
+    background: rgba(0,0,0,0.45);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+/* ---------------------------- VIDEOS ---------------------------- */
+video {
+    width: 90%;
+    max-width: 450px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* ---------------------------- BOTÓN MODO NOCHE ---------------------------- */
+.night-btn {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    padding: 10px 20px;
+    background: #222;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+@keyframes volar {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ------------------------ PORTADA ------------------------ -->
+<div id="portada">
+    <h1>Feliz Cumpleaños babosita ❤️</h1>
+    <button onclick="iniciarPagina()">Entrar</button>
+</div>
+
+<!-- ------------------------ SLIDESHOW ------------------------ -->
+<div id="slideshow-container"></div>
+
+<div class="center">
+    <button class="heart-btn" onclick="mostrarCorazones()">Te amo ❤️</button>
+</div>
+
+<!-- ------------------------ CARTA DIGITAL ------------------------ -->
+<div id="carta-container">
+    <h2>Nuestra Cartita 💌</h2>
+    <div class="sobre" onclick="abrirCarta()"></div>
+
+    <div class="carta" id="carta-texto">
+        feliz cumpleaños babosia, ya pasaron varios años de lo que nos 
+        conocemos , pasamos tantas cosas juntos en todos estos años 
+        empezamos siendo amiguitos ajajaj extraño salir así contigo a jugar 
+        canchitas, billar o ir a mojarnos en la lluvia, pasamos buenos y 
+        malos momentos de los cuales creo que los pudimos superar juntos, 
+        te agradezco tu paciencia que tienes conmigo, gracias por estar 
+        en mi vida, te quiero mucho eres un gran apoyo para mi y también 
+        espero haber sido un apoyo para ti, te deseo todo lo mejor quiero 
+        que siempre seas feliz, no cambies nunca espero este pequeño 
+        detalle que te hice te guste. y a ver si podemos pasar un rato 
+        mas juntos. te quiero y te deseo un bonito cumpleaños. atentamente 
+        tu chascoberto Bilisito.❤️
+        <br><br>
+        Te amo con todo mi corazón, babosita 🌸🐾.
+    </div>
+</div>
+
+<!-- ------------------------ MENSAJE OCULTO ------------------------ -->
+<div class="center">
+    <button onclick="mostrarMensaje()">Botón secreto 👀</button>
+</div>
+
+<div id="secreto" class="center">
+    Siempre serás mi lugar seguro, mi felicidad y mi historia favorita 
+    gracias por dejarme pertenecer a tu vida❤️. 
+</div>
+
+<!-- ------------------------ VIDEOS ------------------------ -->
+<div class="center" id="videos-container"></div>
+
+<!-- ------------------------ MÚSICA ------------------------ -->
+<audio id="musica" autoplay loop hidden>
+    <source src="music/romantica.mp3" type="audio/mp3">
+</audio>
+
+<!-- ------------------------ MODO NOCHE ------------------------ -->
+<button class="night-btn" onclick="toggleNight()">🌙</button>
+
+
+<script>
+/* ---------------------------- INICIAR ---------------------------- */
+function iniciarPagina() {
+    document.getElementById("portada").style.display = "none";
+    document.getElementById("slideshow-container").style.display = "block";
+    document.getElementById("carta-container").style.display = "block";
+    iniciarSlideshow();
+}
+
+/* ---------------------------- SLIDESHOW ---------------------------- */
+let fotoActual = 0;
+const totalFotos = 27;
+
+const descripciones = [
+    "Me gusta cuando salimos solo los dos y empezamos a hablar de todo. salir hasta tarde aunque parezca que no me gusta.",
+    "Aquí encontre una foto de las chinchus medianitas ajajaja son bien bonitas mas bien las tuviste y me dejas estar a su lado.",
+    "Aquí estamos en video llamada y me muestras a las gorditas y la paspi esta bebecita recien llegadita del doctor, mas bien le pudimos salvar sino quien nos iba a hacer reir tanto.",
+    "Aquí encontre una fotito de nuestros peques a sus hijitos del jack y de la chince que hubiera sido si todos hubieran vivido aun me pregunto eso, pero bueno por algo pasan las cosas.",
+    "Aqui encontre mas fotitos de cuando me mandabas tu que haciendo con la prince ajajaj estan bien bonitas.",
+    "Ya usas tu EPP por primera vez me acuerdo ajajaj bien te queda. me alegro recordar eso.",
+    "Aquí estamos chllando mi auto ajajaj ok no, nuestro auto ajajaja con el invitado.",
+    "Unas fotitos de viaje a Copita, esperemos volver pronto ya no fuimos hace mas de una año creo.",
+    "Ahí estas con mi changuito de bb mas bien me lo trajiste no se que haria sin el chango, gracias por eso.",
+    "Ajajajaj una foto X en la cual no me acuerdo porque estoy con barbijo bien feo parezco colito ajajajja, por tu culpa debio ser ok no.",
+    "Esa noche me disfrazaste de trapito segun todos ajajaja y ni gane nada solo tu ajajajaj. estaba chistoso.",
+    "Foto con los 5 inseparables en su momento ajajaj ahora ya ni nos juntamos ajajajja pero bueno lo pongo para recordar.",
+    "Mas fotos de recuerdo, cuando chupabamos a morir ajajajja y sobreviviamos normal.",
+    "Aqui en su cumpleaños de la Jheny, gracias por acompañarme ya son 2 veces que la jheny hace su cumpleaños y siempre me acompañas, gracias.",
+    "Esta fotito me lleno de recuerditos, Jack y Prince bn bbcitos ajajaj estan bien bonitos, mas bien entraron a nuestras vidas ellos son nuestras compañias cuando estamos lejitos.",
+    "Mas fotitos cuando el jack y la prince eran bbs ahi vivian en tu casa, gracias por dejarme ser parte de ellos mas que todo gracias por mi chiquillo sin el no se que haria.",
+    "Aquí fuimos a arrojar ofrendas a la boca del sapo con tu hermano ajajaj bien la pasabamos viajando en tu auto ajajaj.",
+    "Mas viajes a copita quiero volver a ir asi como cuando nos escapabamos.",
+    "ajajaja aquí mira que haciamos videollamadas ajajaja eramos bien amiguitos los 5 ahora ya ni nos saludamos ajajaja.",
+    "Aqui fuimos a comer salchisalvajes ajaja despues mis papas nos llevo al columpio ajajajaj.",
+    "En esta foto estamos en la graduación del Elvis creo ajaja recuerdo que le hiciste tomar, me agrada y siempre me agrado que te lleves bien con toda mi familia, gracias por estar siempre ahí.",
+    "Aqui no recuerdo pero salimos bien ajajaj asi que lo pongo de recuerdos que pasamos hace tiempo.",
+    "Aquí saliendo de FOCUS ajajaj su cumple de la Enid o de la Gemma creo que era ajajaj esas veces tomabamos jodido y nos levantabamos como si nada que tiempos.",
+    "Mira foto del primer colmena ajajaja estamos bien changuitos ajajajja me gustaba salir asi contigo pero esa vez nos pasamos por ir ahí.",
+    "Mas fotos de escapadas a Copita, como extraño hacer eso contigo de nuevo, espero se repita y al año si dios quiere podamos estar viajando cada vez que se pueda.",
+    "Aqui me acompañaste a su graduación de la jhenny ajjajaj sin ti no se que haria siempre estuviste acompañandome.",
+    "Noches locas donde loqueabamos arto que jodido pero que bonito recordar que todo fue contigo."
+];
+
+function iniciarSlideshow() {
+    const contenedor = document.getElementById("slideshow-container");
+
+    for (let i = 1; i <= totalFotos; i++) {
+        let div = document.createElement("div");
+        div.classList.add("slide");
+
+        div.innerHTML = `
+            <img src="images/foto${i}.jpg">
+            <div class="caption">${descripciones[i-1]}</div>
+        `;
+        contenedor.appendChild(div);
+    }
+
+    // Descripción final después de todas las fotos
+    let divFinal = document.createElement("div");
+    divFinal.classList.add("slide");
+    divFinal.innerHTML = `
+        <div class="caption">
+        GRACIAS MENSIA POR HABER COMPARTIDO TANTO TIEMPO DE TU VIDA CONMIGO, ESPERO QUE PODAMOS SEGUIR JUNTOS ESCRIBIENDO MAS HISTORIAS, ESPERO TE HAYA GUSTADO ESTE PEQUEÑO COMPENDIO DE FOTOS DEONDE REFLEJA UNA PARTE DE NUESTRO PASADO EN EL CUAL TUVIMOS MUCHAS EXPERIENCIAS. GRACIAS POR TODO. FELIZ CUMPLEAÑOS JEJEJEJE.
+        </div>
+    `;
+    contenedor.appendChild(divFinal);
+
+    mostrarFotos();
+}
+
+function mostrarFotos() {
+    let slides = document.getElementsByClassName("slide");
+    for (let s of slides) s.style.display = "none";
+
+    fotoActual++;
+    if (fotoActual > slides.length) fotoActual = 1;
+
+    slides[fotoActual-1].style.display = "block";
+    setTimeout(mostrarFotos, 20000);
+}
+
+/* ---------------------------- CORAZONES ---------------------------- */
+function mostrarCorazones() {
+    for (let i=0;i<20;i++){
+        let heart = document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.style.position="fixed";
+        heart.style.left=Math.random()*window.innerWidth+"px";
+        heart.style.top=window.innerHeight+"px";
+        heart.style.fontSize="30px";
+        heart.style.animation="volar 3s linear forwards";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),3000);
+    }
+}
+
+/* ---------------------------- CARTA ---------------------------- */
+function abrirCarta(){
+    document.getElementById("carta-texto").style.display="block";
+}
+
+/* ---------------------------- MENSAJE OCULTO ---------------------------- */
+function mostrarMensaje(){
+    document.getElementById("secreto").style.display="block";
+}
+
+/* ---------------------------- VIDEOS ---------------------------- */
+let videos = [
+    {file: "video1.mp4", desc: "Aqui encontre videitos de la gordis jugando con el chango hace tiempo"},
+    {file: "video2.mp4", desc: "ajajaj aqui cuando fuimos a loquiar a kokomo ajajajja la fabi se loqueo y no pudimos acabar su trago porque pidio jarrotas para los 3 ajajaja"}
+];
+
+window.onload = function(){
+    let cont = document.getElementById("videos-container");
+    for(let i=0;i<videos.length;i++){
+        cont.innerHTML += `
+            <video controls>
+                <source src="videos/${videos[i].file}" type="video/mp4">
+            </video>
+            <div class="caption" style="margin-top:5px;">${videos[i].desc}</div>
+        `;
+    }
+}
+
+
+/* ---------------------------- MODO NOCHE ---------------------------- */
+function toggleNight(){
+    document.body.classList.toggle("night");
+}
+
+</script>
+
+</body>
+</html>
