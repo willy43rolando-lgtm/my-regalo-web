@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+    
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuestro Amor</title>
@@ -257,9 +260,16 @@ function iniciarPagina() {
     document.getElementById("portada").style.display = "none";
     document.getElementById("slideshow-container").style.display = "block";
     document.getElementById("carta-container").style.display = "block";
+
+    // 🔊 REPRODUCCIÓN DE MÚSICA AL CLIC
+    let musica = document.getElementById("musica");
+    musica.volume = 0.4; // volumen suave
+    musica.play().catch(() => {
+        console.log("El navegador bloqueó el autoplay. Intentando nuevamente...");
+    });
+
     iniciarSlideshow();
 }
-
 /* ---------------------------- SLIDESHOW ---------------------------- */
 let fotoActual = 0;
 const totalFotos = 27;
@@ -359,10 +369,8 @@ function mostrarMensaje(){
 
 /* ---------------------------- VIDEOS ---------------------------- */
 let videos = [
-    {file: "video1.mp4", desc: "Aqui encontre videitos de la gordis jugando con el chango hace tiempo"},
-    {file: "video2.mp4", desc: "ajajaj aqui cuando fuimos a loquiar a kokomo ajajajja la fabi se loqueo y no pudimos acabar su trago porque pidio jarrotas para los 3 ajajaja"}
+    {file: "video1.mp4", desc: "Espero que te guste este pequeño detalle que hice con cariño para ti, son tantos recuerdos y cosas que pasamos que agradezco todo lo que pudimos pasar juntos gracias por estar conmigo en las buenas y en las malas te quiero mucho babosita."},  
 ];
-
 window.onload = function(){
     let cont = document.getElementById("videos-container");
     for(let i=0;i<videos.length;i++){
